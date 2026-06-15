@@ -1,6 +1,6 @@
 # include "get_next_line.h"
 
-char ft_strjoin_and_free(char *s1, char *s2)
+char *ft_strjoin_and_free(char *s1, char *s2)
 {
     char *tmp;
 
@@ -56,7 +56,7 @@ char *get_line(char *buffer_backup)
         i++;
     }
     if (buffer_backup[i] == '\n')
-        str[i++] = '\n';
+        str[i] = '\n';
     return (str);
 }
 
@@ -75,12 +75,11 @@ char	*clean_buffer_bp(char *buffer_backup)
 		free (buffer_backup);
 		return (NULL);
 	}
-	str = ft_calloc((ft_strlen(buffer_backup) - i + 1), sizeof(*buffer_backup));
+	str = ft_calloc((ft_strlen(buffer_backup) - i + 2), sizeof(*buffer_backup));
 	if (!str)
 		return (NULL);
 	while (buffer_backup[++i])
 		str[j++] = buffer_backup[i];
-	str[j] = '\0';
 	free (buffer_backup);
 	return (str);
 }

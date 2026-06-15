@@ -7,30 +7,39 @@ int ft_strlen(char *s)
     if (!s)
         return 0;
     i = 0;
-    while (!s[i])
+    while (s[i])
         i++;
     return (i);
 }
 
 
-char *ft_strjoin(char *s1, char *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
-    char *str;
-    char *start;
+	char	*str;
+	int		i;
+	int		j;
 
-    if (!s1 || !s2)
-        return NULL;
-    str = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2 +1)));
-    if (!str)
-        return NULL;
-    start = str;
-    while(*s1)
-        *str++ = *s1++;
-    while (*s2)
-        *str++ = *s2++;
-    str = '\0';
-    return(start);
+	if (!s1 || !s2)
+		return (NULL);
+	str = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (s1[i])
+	{
+		str[i] = s1[i];
+		i++;
+	}
+	j = 0;
+	while (s2[j])
+	{
+		str[i + j] = s2[j];
+		j++;
+	}
+	str[i + j] = '\0';
+	return (str);
 }
+
 
 void	ft_bzero(void *s, unsigned int n)
 {
